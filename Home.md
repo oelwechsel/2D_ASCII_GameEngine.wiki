@@ -5,7 +5,7 @@ For this student project, we are trying to build a small 2D ASCII Game Engine wi
 Documentation Links below:
 
 ## -- Links --
-
+- [Coding Style](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Coding-Style)
 
 
 

@@ -1,4 +1,4 @@
-### Welcome to the Flux Engine - @venture wiki!
+# Welcome to the Flux Engine - @venture wiki!
 
 For this student project, we are trying to build a small 2D ASCII Game Engine within the timeframe of six weeks. 
 

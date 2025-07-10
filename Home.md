@@ -2,6 +2,8 @@
 
 For this student project, we are trying to build a small 2D ASCII Game Engine within the timeframe of six weeks. 
 
+### Disclaimer: Wiki is in development and will be updated throughout our journey! 💯 
+-------------------------------------------------------------------------------------------------------------------------------------
 Documentation Links below:
 
 ## -- Links --

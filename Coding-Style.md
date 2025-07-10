@@ -15,12 +15,16 @@ This document outlines the conventions used in this project to ensure readable, 
 
 ##  Naming Conventions
 
-| Element           | Convention             | Example                   |
-|-------------------|------------------------|---------------------------|
-| Variables         | `camelCase`            | `playerScore`             |
-| Constants, Makros | `UPPER_SNAKE_CASE`     | `FX_PLATFORM_WINDOWS`     |
-| Functions         | `camelCase`            | `CreateApplication()`     |
-| Classes/Types     | `PascalCase`           | `GameEngine`              |
+|  @  | Element             | Convention                         | Example                   |
+|-----|---------------------|------------------------------------|---------------------------|
+|  0  | Variables           | `camelCase`                        | `playerScore`             |
+|  1  | Constants, Makros   | `UPPER_SNAKE_CASE`                 | `FX_PLATFORM_WINDOWS`     |
+|  2  | Functions           | `camelCase`                        | `CreateApplication()`     |
+|  3  | Classes/Types       | `PascalCase`                       | `GameEngine`              |
+|  4  | Enums               |  prefixes: `_e` + `PascalCase`     | `e_GameState`             |
+|  5  | membervariables     |  prefixes: `_m` + `camelCase`      | `m_position`              |
+|  6  | Function parameters |  prefixes: `_`  + `camelCase`      | `_deltaTime`              |
+
 
 
 ---
@@ -35,3 +39,31 @@ This document outlines the conventions used in this project to ensure readable, 
   {
       // ...
   }
+
+## 🧠 Best Practices
+
+- Use `const` wherever possible for parameters, return values, and member variables
+- Avoid `raw pointers`, prefer `std::unique_ptr` or `std::shared_ptr` when ownership is required.
+- Use `#pragma once` or proper header guards in all `.h` files.
+- Avoid "God classes" –> split large systems into focused managers (e.g., `InputManager`, `AudioManager`).
+- Engine code should not access game code directly – use interfaces, events, or callbacks.
+- Mark quick comments with consistent tags:
+
+```js
+// TODO: Use proper physics-based collision
+// FIXME: Memory leak when unloading scenes
+// HACK: Temporary workaround for input lag
+```
+
+-  Avoid code duplication –> extract common logic into helper functions.
+-  Never leave empty if, catch, or other control blocks.
+-  Always log potential errors to aid debugging and traceability:
+
+```js
+if (...)
+{
+    FX_CORE_WARN("This is a Warning"); // Engine Logger
+    FX_INFO("This is a Info"); // Application, Client Logger
+}
+```
+

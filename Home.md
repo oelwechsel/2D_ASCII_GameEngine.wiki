@@ -14,6 +14,8 @@ Documentation Links below:
 
 ## -- Links --
 - [Coding Style](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Coding-Style)
+- [Setup Information](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Setup-Information)
+- [Engine Architecture](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Engine-Architecture)
 
 
 

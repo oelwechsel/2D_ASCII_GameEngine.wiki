@@ -8,6 +8,7 @@ For this student project, we are trying to build a small 2D ASCII Game Engine wi
 - Add Inspiration here
 - Add Plans here
 - Add Personal Note here
+- Later Getting Started here or in the ReadMe
 -------------------------------------------------------------------------------------------------------------------------------------
 Documentation Links below:
 

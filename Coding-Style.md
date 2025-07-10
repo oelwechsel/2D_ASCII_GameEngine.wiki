@@ -13,7 +13,7 @@ This document outlines the conventions used in this project to ensure readable, 
 
 ---
 
-##  Naming Conventions
+##  🅰 Naming Conventions
 
 |  @  | Element             | Convention                         | Example                   |
 |-----|---------------------|------------------------------------|---------------------------|

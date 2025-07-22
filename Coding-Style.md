@@ -4,16 +4,16 @@ This document outlines the conventions used in this project to ensure readable, 
 
 ---
 
-## ✍️ General Principles
+## General Principles
 
-- ✅ Keep code readable and simple
-- 🧠 Prefer clarity over cleverness
-- ♻️ Reuse logic instead of duplicating
-- 🚫 Avoid magic numbers or strings
+- Keep code readable and simple
+- Prefer clarity over cleverness
+- Reuse logic instead of duplicating
+- Avoid magic numbers or strings
 
 ---
 
-##  🅰 Naming Conventions
+##  Naming Conventions
 
 |  @  | Element             | Convention                         | Example                   |
 |-----|---------------------|------------------------------------|---------------------------|
@@ -29,7 +29,7 @@ This document outlines the conventions used in this project to ensure readable, 
 
 ---
 
-## 🎨 Formatting Rules
+## Formatting Rules
 
 - 4 spaces per indent (no tabs)
 - Max line length: 100 chars
@@ -40,7 +40,7 @@ This document outlines the conventions used in this project to ensure readable, 
       // ...
   }
 
-## 🧠 Best Practices
+## Best Practices
 
 - Use `const` wherever possible for parameters, return values, and member variables
 - Avoid `raw pointers`, prefer `std::unique_ptr` or `std::shared_ptr` when ownership is required.

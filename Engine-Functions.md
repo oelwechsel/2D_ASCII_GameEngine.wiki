@@ -336,18 +336,166 @@ std::unique_ptr<IScript> CreateScript(const std::string& name)
 }
 ```
 
-# To be added
+# Window
 
-Window
+Implements the core windowing system using GLFW for window/context creation and GLEW for OpenGL extension loading. It also sets up input and window event handling via custom event classes.
 
-Flux
+### Create
 
-fxpch
+Functionality:
+* Allocates a Window object on the heap
+* Calls Init() with the given props (title, size)
+* Returns it wrapped in a std::unique_ptr for RAII-based memory management
 
-ImGuiLayer
+```
+std::unique_ptr<Window> Window::Create(const WindowProps& _props)
+{
+	std::unique_ptr<Window> window = std::make_unique<Window>();
+	window->Init(_props);
+	return window;
+}
+```
 
-ImGuiWrapper
+### Init
 
-Event
+Functionality:
+* Init GLFW
+* GLFW window hints
+* Create window
+* Store user data and enable VSync
 
-KeyEvent/MouseEvent/ApplicationEvent
+### GLFW Callback Bindings
+
+Binds GLFW events to Flux’s custom event system. Each callback creates a specific Event object and passes it to m_Data.EventCallback().
+
+**Example:**
+
+```
+glfwSetCharCallback(m_Window, [](GLFWwindow* window, unsigned int keycode)
+{
+	WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+
+	KeyTypedEvent event(keycode);
+	data.EventCallback(event);
+});
+```
+
+### OnUpdate
+
+Processes all pending input/window events and swaps the front and back buffers (double-buffering)
+
+# fxpch
+
+Precompiled header. Compiler feature that allows commonly included, rarely changed header files (e.g. <iostream>, <vector>) to be compiled once and reused across multiple source files, significantly reducing build times.
+
+# ImGuiLayer
+
+Integrates Dear ImGui into the Flux game engine, allowing immediate-mode GUI rendering within the application.
+
+### OnAttach
+
+Functionality:
+* Create ImGui context
+* Enable ImGui features
+* Style configuration
+* Platform/Renderer backend init
+
+```
+void ImGuiLayer::OnAttach()
+{
+	IMGUI_CHECKVERSION();
+	ImGui::CreateContext();
+	ImGuiIO& io = ImGui::GetIO(); (void)io;
+	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+	io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+	io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+
+	ImGui::StyleColorsDark();
+
+	ImGuiStyle& style = ImGui::GetStyle();
+	if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable)
+	{
+		style.WindowRounding = 0.0f;
+		style.Colors[ImGuiCol_WindowBg].w = 1.0f;
+	}
+
+	Application& app = Application::Get();
+	GLFWwindow* window = static_cast<GLFWwindow*>(app.GetWindow().GetNativeWindow());
+
+	ImGui_ImplGlfw_InitForOpenGL(window, true);
+	ImGui_ImplOpenGL3_Init("#version 410");
+}
+```
+
+### Begin and End
+
+Marks the start and end of a frame for ImGui.
+
+**Begin**
+* Prepares a new ImGui frame (input, layout, etc.)
+
+**End**
+* Sets the ImGui IO display size to match the window
+* Renders the GUI
+* If multi-viewports are enabled, also renders additional platform windows
+
+# ImGuiWrapper
+
+Wraps core ImGui functionality into clean and minimal functions. 
+
+### Example Begin:
+
+```
+void Begin(const char* _name,
+	const ImVec2& _size,
+	const ImVec2& _pos,
+	ImGuiWindowFlags _flags,
+	ImGuiCond _posCond,
+	ImGuiCond _sizeCond)
+{
+	if (_pos.x != 0 || _pos.y != 0)
+		ImGui::SetNextWindowPos(_pos, _posCond);
+	if (_size.x != 0 || _size.y != 0)
+		ImGui::SetNextWindowSize(_size, _sizeCond);
+
+	ImGui::Begin(_name, nullptr, _flags);
+}
+```
+
+# Event
+
+Defines the core event system of the Flux engine and allows the engine to send and handle different types of events.
+
+Functionality:
+* Defines a base Event class –> All event types (e.g. KeyPressedEvent, MouseMovedEvent) inherit from this
+* Categorizes events –> Events are grouped by type and category using enums (e.g. WindowClose, WindowResize, KeyPressed)
+* Provides macros to reduce boilerplate –> Macros like EVENT_CLASS_TYPE help derived classes define their identity with minimal code.
+* EventDispatcher dispatches events –> It routes an event to a specific function based on the event type (using templates)
+
+# KeyEvent/MouseEvent/ApplicationEvent
+
+Defines keyboard-/mouse-/application-related events by building on top of the base Event system.
+
+**Example KeyPressedEvent:**
+
+```
+class FLUX_API KeyPressedEvent : public KeyEvent
+{
+public:
+	KeyPressedEvent(int _keycode, int _repeatCount)
+		: KeyEvent(_keycode), m_RepeatCount(_repeatCount) { }
+	
+	inline int GetRepeatCount() const { return m_RepeatCount; }
+
+	std::string ToString() const override
+	{
+		std::stringstream ss;
+		ss << "KeyPressedEvent: " << m_KeyCode << " (" << m_RepeatCount << " repeats)";
+		return ss.str();
+	}
+
+	EVENT_CLASS_TYPE(KeyPressed);
+private:
+	int m_RepeatCount;
+};
+```

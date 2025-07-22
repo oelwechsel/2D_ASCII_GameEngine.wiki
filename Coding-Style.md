@@ -1,4 +1,4 @@
-# 🧾 Coding Style Guide
+# Coding Style Guide
 
 This document outlines the conventions used in this project to ensure readable, consistent, and maintainable code.
 

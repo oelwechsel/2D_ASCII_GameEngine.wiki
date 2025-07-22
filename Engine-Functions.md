@@ -131,6 +131,37 @@ bool Application::OnWindowClose(WindowCloseEvent& e)
 
 # Input
 
+Defines the Input system by wrapping around GLFW's input functions (keyboard, mouse) and providing static-like access for the rest of the engine to check input states.
+
+`Input* Input::s_Instance = new Input();`
+
+Implements a singleton pattern and allows code without having to create instances of Input.
+
+### IsKeyPressed/IsMouseButtonPressed
+Check if a keyboard key/mouse button is pressed.
+
+```
+bool Flux::Input::IsKeyPressed(int _keycode)
+{
+    auto window = static_cast<GLFWwindow*>(Application::Get().GetWindow().GetNativeWindow());
+    auto state = glfwGetKey(window, _keycode);
+
+    return state == GLFW_PRESS || state == GLFW_REPEAT;
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
 Core
 
 IScript

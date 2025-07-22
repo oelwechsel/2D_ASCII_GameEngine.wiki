@@ -42,12 +42,12 @@ This document outlines the conventions used in this project to ensure readable, 
 
 ## Best Practices
 
-- Use `const` wherever possible for parameters, return values, and member variables
-- Avoid `raw pointers`, prefer `std::unique_ptr` or `std::shared_ptr` when ownership is required.
-- Use `#pragma once` or proper header guards in all `.h` files.
-- Avoid "God classes" –> split large systems into focused managers (e.g., `InputManager`, `AudioManager`).
-- Engine code should not access game code directly – use interfaces, events, or callbacks.
-- Mark quick comments with consistent tags:
+- Using `const` wherever possible for parameters, return values, and member variables
+- Avoiding `raw pointers`, prefer `std::unique_ptr` or `std::shared_ptr` when ownership is required.
+- Using `#pragma once` or proper header guards in all `.h` files.
+- Avoiding "God classes" –> split large systems into focused managers (e.g., `InputManager`, `AudioManager`).
+- Engine code should not access game code directly – instead using interfaces, events, or callbacks.
+- Marking quick comments with consistent tags:
 
 ```js
 // TODO: Use proper physics-based collision
@@ -55,9 +55,9 @@ This document outlines the conventions used in this project to ensure readable, 
 // HACK: Temporary workaround for input lag
 ```
 
--  Avoid code duplication –> extract common logic into helper functions.
--  Never leave empty if, catch, or other control blocks.
--  Always log potential errors to aid debugging and traceability:
+-  Avoiding code duplication –> extract common logic into helper functions.
+-  Never leaving empty if, catch, or other control blocks.
+-  Always logging potential errors to aid debugging and traceability:
 
 ```js
 if (...)

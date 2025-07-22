@@ -38,6 +38,6 @@ Expect improvements and automation in future updates.
 - [glfw](https://github.com/glfw/glfw) -> Window creation, keyboard events, and optional audio
 - [OpenGl](https://glew.sourceforge.net/) -> Rendering backend
 
-                                             Note: consider replacing GLEW with GLFW
+                                             Note: consider replacing GLEW with GLAD
 - [ImGui](https://github.com/ocornut/imgui) -> GUI and Docking – even used in-game for unique @venture features
 

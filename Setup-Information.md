@@ -1,8 +1,8 @@
-# 🚀 Getting Started with the Current Setup _(subject to change)_
+# Getting Started with the Current Setup _(subject to change)_
 
 Follow these steps to get your local development environment up and running.
 
-### ✅ Prerequisites
+### Prerequisites
 
 - [Visual Studio 2022](https://visualstudio.microsoft.com/)
 - Windows system (for now)
@@ -27,7 +27,7 @@ Follow these steps to get your local development environment up and running.
    This is the file your first Game Code can appear!
 # 
 
-⚠️ Note:
+Note:
 This setup is temporary and will evolve into a more polished engine-to-game workflow.
 Expect improvements and automation in future updates.
 

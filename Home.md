@@ -4,11 +4,9 @@ For this student project, we are trying to build a small 2D ASCII Game Engine wi
 
 ### Disclaimer: Wiki is in development and will be updated throughout our journey!
 
-- Add Pictures of @venture here
-- Add Inspiration here
-- Add Plans here
-- Add Personal Note here
-- Later Getting Started here or in the ReadMe
+- TODO Pictures of @venture 
+- TODO Inspiration 
+- TODO Getting Started here or in the ReadMe
 -------------------------------------------------------------------------------------------------------------------------------------
 Documentation Links below:
 

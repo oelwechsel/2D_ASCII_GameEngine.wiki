@@ -35,7 +35,7 @@ Expect improvements and automation in future updates.
 # Used Frameworks so far:
 
 - [spdlog](https://github.com/gabime/spdlog) -> Logging and string formatting (engine & game logger wrappers)
-- [SDL2](https://github.com/libsdl-org/SDL) -> Window creation, keyboard events, and optional audio
+- [glfw](https://github.com/glfw/glfw) -> Window creation, keyboard events, and optional audio
 - [OpenGl](https://glew.sourceforge.net/) -> Rendering backend
 
                                              Note: consider replacing GLEW with GLFW

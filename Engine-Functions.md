@@ -1,3 +1,5 @@
+This section explains the differnt engine functions. Not all functions and files are listed (e.g. getter or MouseButtonCodes.h).
+
 # Application
 
 ### Application (Constructor)
@@ -121,13 +123,6 @@ Functionality:
 * Sets m_Running to false, which breaks the Run() loop
 * Returns true to indicate the event was handled
 
-```
-bool Application::OnWindowClose(WindowCloseEvent& e)
-{
-	m_Running = false;
-	return true;
-}
-```
 
 # Input
 
@@ -200,11 +195,11 @@ Simplifies binding member functions to event handlers (avoids repeating long std
 
 **Example:**
 
-With Macro
+With macro
 
 `m_Window->SetEventCallback(FX_BIND_EVENT_FN(Application::OnEvent));`
 
-Without Macro
+Without macro
 
 `m_Window->SetEventCallback(std::bind(&Application::OnEvent, this, std::placeholders::_1));`
 
@@ -218,21 +213,130 @@ Defines a base class interface for scripts. It's designed to be inherited by use
 * OnImGuiRender (Optional ImGui Rendering) (Not required)
 * OnEvent (Event handling) (Not required)
 
+# Layer
 
+Defines the abstract base class Layer, which is part of its layering system.
 
+**Functions:**
+* OnAttach (Called when the layer is added to the engine, e.g. pushed onto the layer stack)
+* OnDetach (Called when the layer is removed)
+* OnUpdate (Called every frame)
+* OnImGuiRender (Called every frame for ImGui rendering)
+* OnEvent (Called when an event is dispatched to the layer)
 
+# LayerStack
 
-Layer
+Implements the LayerStack class — a container for managing layers and overlays. It is used to control update order, rendering order, and event propagation through the engine’s Layer system. It is essentially a `std::vector<Layer*>`
 
-LayerStack
+### PushLayer
 
-Log
+Inserts a regular (non-overlay) layer before any overlays.
 
-MouseButtonCodes/KeyCodes
+```
+void LayerStack::PushLayer(Layer* _layer) 
+{
+	m_Layers.emplace(m_Layers.begin() + m_LayerInsertIndex, _layer);
+	m_LayerInsertIndex++;
+}
 
-ScriptManagerLayer
+```
 
-ScriptRegistry
+### PushOverlay
+
+Adds overlays to the end of the list.
+
+```
+void LayerStack::PushOverlay(Layer* _overlay)
+{
+	m_Layers.emplace_back(_overlay);
+}
+
+```
+
+### PopLayer/PopOverlay
+
+Finds and removes a layer/overlay.
+
+```
+void LayerStack::PopLayer(Layer* _layer)
+{
+	auto it = std::find(m_Layers.begin(), m_Layers.end(), _layer);
+	if (it != m_Layers.end())
+	{
+		m_Layers.erase(it);
+		m_LayerInsertIndex--;
+	}
+}
+```
+
+# Log
+
+Singleton-style utility class that holds two loggers (Core Logger, Client Logger) and logging macros, which are wrappers around spdlog calls.
+
+**Example:**
+
+With macros
+
+`FX_CORE_TRACE("Renderer initialized.");`
+
+Without macros
+
+`::Flux::Log::GetCoreLogger()->trace("Renderer initialized.");`
+
+# ScriptManagerLayer
+
+Specialized engine layer that automatically manages and runs scripts defined by the user (which implement the IScript interface). It does so by using a script registry system, and ties into the engine’s layer and update system.
+
+Copy operations are deleted because unique_ptr cannot be copied. Move operations are enabled, allowing the layer to be moved if needed.
+
+### OnAttach
+
+Called when the layer is added to the LayerStack and queries all scripts from the ScriptRegistry.
+
+Functionality:
+* Calls the registered factory function to create the script instance
+* Calls Start() on the script
+* Adds it to m_ActiveScripts
+
+```
+void OnAttach() override
+{
+    for (const auto& [name, createFn] : ScriptRegistry::Get().GetAllScripts())
+    {
+        auto script = createFn();
+        script->Start();
+        m_ActiveScripts.push_back(std::move(script));
+    }
+}
+```
+
+### OnUpdate
+
+Updates all active scripts, passing in deltaTime for frame-based timing.
+
+### OnImGuiRender
+
+Renders ImGui defined by the scripts.
+
+# ScriptRegistry
+
+Centralized registry that enables automatic script discovery, instantiation, and management at runtime.
+
+### CreateScript
+
+Creates a new script instance by name.
+
+```
+std::unique_ptr<IScript> CreateScript(const std::string& name)
+{
+    auto it = m_FactoryMap.find(name);
+    if (it != m_FactoryMap.end())
+        return it->second();
+    return nullptr;
+}
+```
+
+# To be added
 
 Window
 

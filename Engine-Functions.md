@@ -150,19 +150,67 @@ bool Flux::Input::IsKeyPressed(int _keycode)
 }
 ```
 
+# Core
+
+Core configuration and macro definition file for the Flux Engine. It helps handle platform-specific setup, assertion macros, event system flags, and function binding for events.
+
+### Platform-Specific Export Macro
+
+Defines FLUX_API depending on whether you’re building or using a DLL (on Windows only).
+
+```
+#ifdef FX_PLATFORM_WINDOWS
+	#ifdef FX_BUILD_DLL
+		#define FLUX_API __declspec(dllexport)
+	#else
+		#define FLUX_API __declspec(dllimport)
+	#endif 
+#else
+	#error Flux Engine is only Supporting Windows!
+#endif
+```
+
+### Assertion Macros
+
+Defines macros for runtime assertions (for both client and core code).
+
+If FX_ENABLE_ASSERTS is defined, assertions will log an error message (e.g. "Assertion Failed: ...") and call the Visual Studio function that breaks into the debugger.
+
+```
+#ifdef FX_ENABLE_ASSERTS
+    #define FX_ASSERT(x, ...) {if(!(x)) {FX_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak();} }
+    #define FX_CORE_ASSERT(x, ...) {if(!(x)) {FX_CORE_ERROR("Assertion Failed: {0}", __VA_ARGS__); __debugbreak();} }
+#else
+    #define FX_ASSERT(x, ...)
+    #define FX_CORE_ASSERT(x, ...)
+#endif
+```
+
+### Bitfield Macro
+
+Used to define bitmask flags -> Allows for bitwise operations to check for multiple event types.
+
+`#define BIT(x) (1 << x)`
+
+### Event Binding Macro
+
+Simplifies binding member functions to event handlers (avoids repeating long std::bind(...) expressions).
+
+`#define FX_BIND_EVENT_FN(fn) std::bind(&fn, this, std::placeholders::_1)`
+
+**Example:**
+
+With Macro
+
+`m_Window->SetEventCallback(FX_BIND_EVENT_FN(Application::OnEvent));`
+
+Without Macro
+
+`m_Window->SetEventCallback(std::bind(&Application::OnEvent, this, std::placeholders::_1));`
 
 
 
 
-
-
-
-
-
-
-
-
-Core
 
 IScript
 

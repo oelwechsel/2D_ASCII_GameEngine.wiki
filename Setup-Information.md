@@ -7,7 +7,7 @@ Follow these steps to get your local development environment up and running.
 - [Visual Studio 2022](https://visualstudio.microsoft.com/)
 - Windows system (for now)
 
-### 🛠 Setup Instructions
+### Setup Instructions
 
 1. **Clone the Repository**  
    Download or clone the project locally:  

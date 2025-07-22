@@ -208,11 +208,19 @@ Without Macro
 
 `m_Window->SetEventCallback(std::bind(&Application::OnEvent, this, std::placeholders::_1));`
 
+# IScript
+
+Defines a base class interface for scripts. It's designed to be inherited by user-defined scripts that control game object behavior or logic. Some of the functions are pure virtual and have to be implemented by subclasses.
+
+**Functions:**
+* Start (Called once when the script starts) (Required)
+* Update (Per-frame update logic) (Required)
+* OnImGuiRender (Optional ImGui Rendering) (Not required)
+* OnEvent (Event handling) (Not required)
 
 
 
 
-IScript
 
 Layer
 

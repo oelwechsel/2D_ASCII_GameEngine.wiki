@@ -71,14 +71,26 @@ Functionality:
 ```
 void Application::OnEvent(Event& _e)
 {
+	FX_CORE_TRACE("Event received: {0}", _e.ToString());
+
 	EventDispatcher dispatcher(_e);
 	dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OnWindowClose));
 
 	for (auto it = m_LayerStack.end(); it != m_LayerStack.begin();)
 	{
-		(*--it)->OnEvent(_e);
+		Layer* layer = *--it;
+		if (!layer)
+		{
+			FX_CORE_WARN("Nullptr layer in stack during event dispatch.");
+			continue;
+		}
+
+		layer->OnEvent(_e);
 		if (_e.IsHandled())
+		{
+			FX_CORE_TRACE("Event handled by layer: {0}", typeid(*layer).name());
 			break;
+		}
 	}
 }
 ```
@@ -126,7 +138,7 @@ Functionality:
 
 # Input
 
-Defines the Input system by wrapping around GLFW's input functions (keyboard, mouse) and providing static-like access for the rest of the engine to check input states.
+Defines the Input system by wrapping around GLFW's/ImGuis input functions (keyboard, mouse) and providing static-like access for the rest of the engine to check input states.
 
 `Input* Input::s_Instance = new Input();`
 
@@ -136,12 +148,13 @@ Implements a singleton pattern and allows code without having to create instance
 Check if a keyboard key/mouse button is pressed.
 
 ```
-bool Flux::Input::IsKeyPressed(int _keycode)
+bool Input::IsKeyPressed(int keycode)
 {
-    auto window = static_cast<GLFWwindow*>(Application::Get().GetWindow().GetNativeWindow());
-    auto state = glfwGetKey(window, _keycode);
+    ImGuiKey imguiKey = GLFWKeyToImGuiKey(keycode);
+    if (imguiKey == ImGuiKey_None)
+        return false;
 
-    return state == GLFW_PRESS || state == GLFW_REPEAT;
+    return ImGui::IsKeyDown(imguiKey);
 }
 ```
 
@@ -212,6 +225,7 @@ Defines a base class interface for scripts. It's designed to be inherited by use
 * Update (Per-frame update logic) (Required)
 * OnImGuiRender (Optional ImGui Rendering) (Not required)
 * OnEvent (Event handling) (Not required)
+* OnDestroy (Not required)
 
 # Layer
 
@@ -371,13 +385,13 @@ Binds GLFW events to Flux’s custom event system. Each callback creates a speci
 **Example:**
 
 ```
-glfwSetCharCallback(m_Window, [](GLFWwindow* window, unsigned int keycode)
-{
-	WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
+glfwSetWindowCloseCallback(m_Window, [](GLFWwindow* window)
+	{
+		WindowData& data = *(WindowData*)glfwGetWindowUserPointer(window);
 
-	KeyTypedEvent event(keycode);
-	data.EventCallback(event);
-});
+		WindowCloseEvent event;
+		data.EventCallback(event);
+	});
 ```
 
 ### OnUpdate
@@ -462,6 +476,67 @@ void Begin(const char* _name,
 }
 ```
 
+# ImGuiConsole
+
+Base class for building an interactive console inside an ImGui-based GUI, with features for logging, command execution, and custom colors.
+
+Functionality:
+* Logging messages at different levels (info, warning, error)
+* Custom-colored log messages
+* Executing registered commands
+* Auto-completion
+* Command history navigation
+
+### Log System
+
+**AddLog**
+
+Add a message at default or specific log levels (Info, Warning, Error).
+
+```
+void ImGuiConsole::AddLog(LogLevel level, const char* fmt, ...) 
+{
+	va_list args;
+	va_start(args, fmt);
+	char buf[1024];
+	vsnprintf(buf, sizeof(buf), fmt, args);
+	buf[sizeof(buf) - 1] = 0;
+	va_end(args);
+
+	std::string prefix;
+	switch (level) {
+	case LogLevel::Info:    prefix = "[INFO] "; break;
+	case LogLevel::Warning: prefix = "[WARN] "; break;
+	case LogLevel::Error:   prefix = "[ERROR] "; break;
+	}
+
+	AddItem(prefix + buf);
+}
+```
+
+**AddCustomLog **
+
+Add a message with a custom color and label.
+
+```
+void ImGuiConsole::AddCustomLog(const std::string& customLevel, const ImVec4& color, const char* fmt, ...)
+{
+	va_list args;
+	va_start(args, fmt);
+	char buf[1024];
+	vsnprintf(buf, sizeof(buf), fmt, args);
+	buf[sizeof(buf) - 1] = 0;
+	va_end(args);
+
+	std::string fullText = "[" + customLevel + "] " + buf;
+
+	char* storedText = strdup(fullText.c_str());
+	Items.push_back(storedText);
+	CustomColorMap[storedText] = color; // Farbe nur für dieses Item speichern
+	ScrollToBottom = true;
+}
+```
+
 # Event
 
 Defines the core event system of the Flux engine and allows the engine to send and handle different types of events.
@@ -476,7 +551,7 @@ Functionality:
 
 Defines keyboard-/mouse-/application-related events by building on top of the base Event system.
 
-**Example KeyPressedEvent:**
+###Example KeyPressedEvent:
 
 ```
 class FLUX_API KeyPressedEvent : public KeyEvent

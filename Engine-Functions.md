@@ -821,3 +821,24 @@ For each Tile:
      return m_fboTexture;
  }
 ```
+
+# File Loader
+
+Utility for loading game resources (text files, images, ASCII animation frames, and tilesets) in the Flux engine/the client.
+
+Provides methods to:
+* Find files in predefined resource folders
+* Load plain text files into memory
+* Load image files into OpenGL textures
+* Parse special ASCII frame/layer files
+* Load tilesets with nearest-neighbor filtering
+
+# Entity
+
+Game object data container, meant to represent both the player and non-player objects (like NPCs) with position, appearance, dialogue, animations, and interaction callbacks.
+
+Key Parts:
+* Basic identification (Position, name, ASCII character)
+* Dialogues and Animation (Dialog lines, animation frames, frame duration)
+* Rendering and Display (Window size, log color)
+* Interaction Handling (Callback functions)

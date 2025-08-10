@@ -105,4 +105,4 @@ To develop your project further:
 
 You can create multiple scripts this way to organize your project’s behavior.
 
-✅ Done! You now have a fully working project and can start adding features.
+Done! You now have a fully working project and can start adding features.

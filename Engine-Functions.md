@@ -617,3 +617,8 @@ private:
 	int m_RepeatCount;
 };
 ```
+
+# Tile Renderer
+
+Specialized OpenGL-based tilemap renderer that can draw layered, parallaxed, alpha-blended tiles into an off-screen framebuffer (FBO), and then return the texture for later use (e.g., rendering in ImGui or as part of a scene).
+

@@ -537,6 +537,49 @@ void ImGuiConsole::AddCustomLog(const std::string& customLevel, const ImVec4& co
 }
 ```
 
+### Log System
+
+**Command Map**
+
+Commands are stored in the CommandMap each with:
+* A function to run when executed
+* A text description
+
+```
+using CommandFunc = std::function<void(const std::string&)>;
+
+struct CommandEntry {
+    CommandFunc function;
+    std::string description;
+};
+std::unordered_map<std::string, CommandEntry> CommandMap;
+```
+**Register Command and Execute Command**
+
+To add new command and run commands from a string.
+
+```
+void ImGuiConsole::RegisterCommand(const std::string& name, const std::string& description, CommandFunc func) 
+{
+	CommandMap[name] = { func, description };
+}
+
+bool ImGuiConsole::ExecuteCommand(const std::string& input, std::string& outError) {
+	for (size_t i = input.size(); i > 0; --i) {
+		std::string cmd = input.substr(0, i);
+		auto it = CommandMap.find(cmd);
+		if (it != CommandMap.end()) {
+			std::string args = (i < input.size()) ? input.substr(i + 1) : "";
+			it->second.function(args);
+			return true;
+		}
+	}
+
+	outError = "unknown command: " + input + "\n" + "Enter the 'help' command for all available commands.";
+	return false;
+}
+```
+
 # Event
 
 Defines the core event system of the Flux engine and allows the engine to send and handle different types of events.

@@ -12,7 +12,6 @@ Documentation Links below:
 - [Setup Information](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Setup-Information)
 - [Engine Architecture](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Engine-Architecture)
 - [Engine Functions](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Engine-Functions)
-- [How to make a game with Flux](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/How-to-make-a-game-with-Flux)
 
 <img width="1093" height="1080" alt="Root" src="https://github.com/user-attachments/assets/e68fb923-8318-480f-b131-e3610546bbc4" />
 

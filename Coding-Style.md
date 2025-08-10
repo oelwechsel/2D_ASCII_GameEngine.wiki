@@ -19,7 +19,7 @@ This document outlines the conventions used in this project to ensure readable, 
 |-----|---------------------|------------------------------------|---------------------------|
 |  0  | Variables           | `camelCase`                        | `playerScore`             |
 |  1  | Constants, Makros   | `UPPER_SNAKE_CASE`                 | `FX_PLATFORM_WINDOWS`     |
-|  2  | Functions           | `camelCase`                        | `CreateApplication()`     |
+|  2  | Functions           | `PascalCase`                        | `CreateApplication()`     |
 |  3  | Classes/Types       | `PascalCase`                       | `GameEngine`              |
 |  4  | Enums               |  prefixes: `_e` + `PascalCase`     | `e_GameState`             |
 |  5  | membervariables     |  prefixes: `_m` + `camelCase`      | `m_position`              |

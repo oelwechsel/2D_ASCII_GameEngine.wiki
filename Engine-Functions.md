@@ -551,7 +551,7 @@ Functionality:
 
 Defines keyboard-/mouse-/application-related events by building on top of the base Event system.
 
-###Example KeyPressedEvent:
+### Example KeyPressedEvent:
 
 ```
 class FLUX_API KeyPressedEvent : public KeyEvent

@@ -4,9 +4,6 @@ For this student project, we are trying to build a small 2D ASCII Game Engine wi
 
 ### Disclaimer: Wiki is in development and will be updated throughout our journey!
 
-
-<img width="1093" height="1080" alt="Root" src="https://github.com/user-attachments/assets/e68fb923-8318-480f-b131-e3610546bbc4" />
-
 -------------------------------------------------------------------------------------------------------------------------------------
 Documentation Links below:
 
@@ -15,7 +12,8 @@ Documentation Links below:
 - [Setup Information](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Setup-Information)
 - [Engine Architecture](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Engine-Architecture)
 
+<img width="1093" height="1080" alt="Root" src="https://github.com/user-attachments/assets/e68fb923-8318-480f-b131-e3610546bbc4" />
 
-
+Art by Gaby (https://www.artstation.com/jalandraws)
 
 

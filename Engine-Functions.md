@@ -514,7 +514,7 @@ void ImGuiConsole::AddLog(LogLevel level, const char* fmt, ...)
 }
 ```
 
-** AddCustomLog **
+**AddCustomLog**
 
 Add a message with a custom color and label.
 

@@ -43,11 +43,4 @@ This section outlines the current state of the engine and application architectu
   - Layers can intercept or propagate events
 
 ---
-
-## Upcoming Features
-
-- **Entity-Component-System (ECS)**:
-  - A core architectural shift is planned to enable modular, scalable game object management using ECS principles
-
----
  _This implementation will serve as the foundation for future refactors, performance improvements, and modularization._

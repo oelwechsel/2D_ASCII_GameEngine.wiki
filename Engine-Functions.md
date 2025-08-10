@@ -661,11 +661,19 @@ void TileRenderer::SetTileset(unsigned int textureID, int tileSize_, int tileset
 * Set up an orthographic projection (so pixels map 1:1 to coordinates)
 * Enable blending for alpha transparency
 * Bind the tileset texture
+
 **4. Tile Grouping**
 
 * layerMap: Groups tiles by their layer field (so its drawn bottom-to-top)
 * maxLayerMap: For each (x, y) tile position, finds the highest layer present (used for fading and darkening lower layers)
 
 **5. Rendering Layers**
+
 * Loops from lowest layer to highest
 For each Tile:
+
+* Calculates relative brightness/alpha based on its layer depth
+* Computes parallax offsets using layerOffsetFactorX/Y and tile’s layer depth
+* Computes UV coordinates from tileChar (ASCII-style indexing into the tileset)
+* Draws the tile as a textured quad
+* If the tile is under another tile in the same position -> Draws a dark overlay to visually separate layers

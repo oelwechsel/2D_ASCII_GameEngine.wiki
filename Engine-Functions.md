@@ -651,11 +651,16 @@ void TileRenderer::SetTileset(unsigned int textureID, int tileSize_, int tileset
 
 ### Render to Texture
 
-1. Calculates framebuffer size
-2. Initializes FBO (ensures framebuffer is ready for rendering)
-3. OpenGL Setup 
+**1. Calculates framebuffer size**
+**2. Initializes FBO (ensures framebuffer is ready for rendering)**
+**3. OpenGL Setup **
 * Bind FBO, set viewport, clear background to transparent
 * Set up an orthographic projection (so pixels map 1:1 to coordinates)
 * Enable blending for alpha transparency
 * Bind the tileset texture
-
+**4. Tile Grouping**
+* layerMap: Groups tiles by their layer field (so its drawn bottom-to-top)
+* maxLayerMap: For each (x, y) tile position, finds the highest layer present (used for fading and darkening lower layers)
+**5. Rendering Layers**
+* Loops from lowest layer to highest
+For each Tile:

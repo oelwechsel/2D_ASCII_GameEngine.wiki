@@ -10,6 +10,7 @@ Documentation Links below:
 ## -- Links --
 - [Coding Style](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Coding-Style)
 - [Setup Information](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Setup-Information)
+- [How to create a Game in our Engine](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/How-to-create-a-new-Game-in-the-Flux-Engine)
 - [Engine Architecture](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Engine-Architecture)
 - [Engine Functions](https://github.com/oelwechsel/2D_ASCII_GameEngine/wiki/Engine-Functions)
 

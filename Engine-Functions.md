@@ -654,8 +654,8 @@ void TileRenderer::SetTileset(unsigned int textureID, int tileSize_, int tileset
 1. Calculates framebuffer size
 2. Initializes FBO (ensures framebuffer is ready for rendering)
 3. OpenGL Setup 
-> Bind FBO, set viewport, clear background to transparent
-> Set up an orthographic projection (so pixels map 1:1 to coordinates)
-> Enable blending for alpha transparency
-> Bind the tileset texture
+* Bind FBO, set viewport, clear background to transparent
+* Set up an orthographic projection (so pixels map 1:1 to coordinates)
+* Enable blending for alpha transparency
+* Bind the tileset texture
 

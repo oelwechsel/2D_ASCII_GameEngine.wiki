@@ -622,3 +622,40 @@ private:
 
 Specialized OpenGL-based tilemap renderer that can draw layered, parallaxed, alpha-blended tiles into an off-screen framebuffer (FBO), and then return the texture for later use (e.g., rendering in ImGui or as part of a scene).
 
+Functionality:
+* Takes a tile set texture (a sprite sheet of tiles) and draws a specific region of a tilemap into a framebuffer texture
+
+Supports: 
+* Multiple layers with alpha blending
+* Parallax scrolling based on layer depth
+* Darkening lower layers for depth effect
+* Efficient drawing by grouping tiles by layer
+
+### Set Tileset
+
+Configures...
+* which texture to use as the tileset
+* Tile size and tileset dimensions
+* Calculates m_tilesPerRow for UV Mapping
+
+```
+void TileRenderer::SetTileset(unsigned int textureID, int tileSize_, int tilesetWidth_, int tilesetHeight_) 
+{
+    m_tilesetTexture = textureID;
+    m_tileSize = tileSize_;
+    m_tilesetWidth = tilesetWidth_;
+    m_tilesetHeight = tilesetHeight_;
+    m_tilesPerRow = m_tilesetWidth / m_tileSize;
+}
+```
+
+### Render to Texture
+
+1. Calculates framebuffer size
+2. Initializes FBO (ensures framebuffer is ready for rendering)
+3. OpenGL Setup 
+> Bind FBO, set viewport, clear background to transparent
+> Set up an orthographic projection (so pixels map 1:1 to coordinates)
+> Enable blending for alpha transparency
+> Bind the tileset texture
+
